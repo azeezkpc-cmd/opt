@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: opt
+    runtime: python
+    rootDir: apeksha
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: free
+    envVars:
+      - key: DATA_DIR
+        value: /tmp/apeksha_data

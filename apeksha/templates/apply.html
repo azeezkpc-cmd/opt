@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}പുതിയ അപേക്ഷ{% endblock %}
+{% macro err(k) %}{% if errors[k] %}<span class="err" id="e-{{ k }}">{{ errors[k] }}</span>{% endif %}{% endmacro %}
+{% macro inv(k) %}{% if errors[k] %}aria-invalid="true" aria-describedby="e-{{ k }}"{% endif %}{% endmacro %}
+{% block body %}
+<h1>പുതിയ അപേക്ഷ</h1>
+<form method="post" class="panel" novalidate>
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label for="name">പേര്</label>
+<input id="name" name="name" autocomplete="name" maxlength="100" value="{{ form.name }}" {{ inv('name') }}>{{ err('name') }}
+<label for="phone">മൊബൈൽ നമ്പർ</label>
+<input id="phone" name="phone" type="tel" autocomplete="tel" value="{{ form.phone }}" {{ inv('phone') }}>{{ err('phone') }}
+<label for="address">വിലാസം</label>
+<textarea id="address" name="address" rows="3" maxlength="500" {{ inv('address') }}>{{ form.address }}</textarea>{{ err('address') }}
+<label for="type">അപേക്ഷയുടെ തരം</label>
+<select id="type" name="type" {{ inv('type') }}><option value="">തിരഞ്ഞെടുക്കുക</option>
+{% for t in types %}<option {{ 'selected' if form.type == t }}>{{ t }}</option>{% endfor %}</select>{{ err('type') }}
+<label for="details">അപേക്ഷയുടെ വിവരങ്ങൾ</label>
+<textarea id="details" name="details" rows="6" maxlength="3000" {{ inv('details') }}>{{ form.details }}</textarea>{{ err('details') }}
+<button class="btn">അപേക്ഷ അയയ്ക്കുക</button>
+</form>
+{% endblock %}

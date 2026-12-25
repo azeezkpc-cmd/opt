@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ row.ref }}{% endblock %}
+{% block body %}
+<p><a href="{{ url_for('admin') }}">എല്ലാ അപേക്ഷകളും</a></p>
+<h1>{{ row.ref }} <span class="tag {{ row.status }}">{{ STATUS[row.status] }}</span></h1>
+<div class="panel"><dl><dt>പേര്</dt><dd>{{ row.name }}</dd><dt>മൊബൈൽ</dt><dd><a href="tel:{{ row.phone }}">{{ row.phone }}</a></dd>
+<dt>വിലാസം</dt><dd class="pre">{{ row.address }}</dd><dt>തരം</dt><dd>{{ row.type }}</dd><dt>വിവരങ്ങൾ</dt><dd class="pre">{{ row.details }}</dd><dt>നൽകിയത്</dt><dd>{{ row.created }}</dd></dl></div>
+<h2>തീരുമാനം</h2>
+<form method="post" class="panel"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label for="status">സ്ഥിതി</label><select id="status" name="status">{% for k, v in STATUS.items() %}<option value="{{ k }}" {{ 'selected' if k == row.status }}>{{ v }}</option>{% endfor %}</select>
+<label for="remark">കുറിപ്പ് (അപേക്ഷകന് കാണാം)</label><textarea id="remark" name="remark" rows="3" maxlength="1000">{{ row.remark }}</textarea>
+<button class="btn">സേവ് ചെയ്യുക</button></form>
+{% endblock %}

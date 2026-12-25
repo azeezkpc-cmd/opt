@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}അപേക്ഷയുടെ സ്ഥിതി{% endblock %}
+{% block body %}
+<h1>അപേക്ഷയുടെ സ്ഥിതി</h1>
+{% if row %}
+<div class="panel"><p><span class="tag {{ row.status }}">{{ STATUS[row.status] }}</span></p>
+<dl><dt>അപേക്ഷാ നമ്പർ</dt><dd>{{ row.ref }}</dd><dt>പേര്</dt><dd>{{ row.name }}</dd><dt>തരം</dt><dd>{{ row.type }}</dd>
+<dt>നൽകിയത്</dt><dd>{{ row.created }}</dd><dt>അവസാന മാറ്റം</dt><dd>{{ row.updated }}</dd>
+{% if row.remark %}<dt>ഓഫീസിന്റെ കുറിപ്പ്</dt><dd class="pre">{{ row.remark }}</dd>{% endif %}</dl></div>
+<p><a href="{{ url_for('status') }}">മറ്റൊരു അപേക്ഷ നോക്കുക</a></p>
+{% else %}
+<form method="post" class="panel"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label for="ref">അപേക്ഷാ നമ്പർ</label><input id="ref" name="ref" required placeholder="AP-XXXXXX" autocapitalize="characters" value="{{ ref }}">
+<label for="phone">അപേക്ഷയിൽ നൽകിയ മൊബൈൽ നമ്പർ</label><input id="phone" name="phone" type="tel" required autocomplete="tel">
+<button class="btn">സ്ഥിതി നോക്കുക</button></form>
+{% endif %}
+{% endblock %}

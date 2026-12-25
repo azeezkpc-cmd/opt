@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}ഹോം{% endblock %}
+{% block body %}
+<h1>അപേക്ഷ ഇനി വീട്ടിലിരുന്ന് നൽകാം</h1>
+<p class="lead">ലോഗിനോ പാസ്‌വേഡോ വേണ്ട. ഫോം പൂരിപ്പിച്ച് അയച്ചാൽ ഒരു അപേക്ഷാ നമ്പർ കിട്ടും. ആ നമ്പർ ഉപയോഗിച്ച് സ്ഥിതി അറിയാം.</p>
+<p class="actions"><a class="btn" href="{{ url_for('apply') }}">പുതിയ അപേക്ഷ</a>
+<a class="btn ghost" href="{{ url_for('status') }}">അപേക്ഷയുടെ സ്ഥിതി നോക്കുക</a></p>
+{% endblock %}

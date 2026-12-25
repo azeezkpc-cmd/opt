@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}അപേക്ഷകൾ{% endblock %}{% block width %}wide{% endblock %}
+{% block body %}
+<h1>ലഭിച്ച അപേക്ഷകൾ</h1>
+<div class="tabs"><a href="{{ url_for('admin', q=q or None) }}" {{ 'aria-current=page' if not chosen }}>എല്ലാം <b>{{ total }}</b></a>
+{% for k, v in STATUS.items() %}<a href="{{ url_for('admin', status=k, q=q or None) }}" {{ 'aria-current=page' if chosen == k }}>{{ v }} <b>{{ counts.get(k, 0) }}</b></a>{% endfor %}</div>
+<form class="search"><input type="hidden" name="status" value="{{ chosen }}"><input name="q" type="search" value="{{ q }}" aria-label="തിരയുക" placeholder="പേര്, മൊബൈൽ, അപേക്ഷാ നമ്പർ"><button class="btn">തിരയുക</button></form>
+{% if rows %}
+<div class="scroll"><table><thead><tr><th>നമ്പർ</th><th>പേര്</th><th>മൊബൈൽ</th><th>തരം</th><th>തീയതി</th><th>സ്ഥിതി</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('detail', app_id=r.id) }}">{{ r.ref }}</a></td><td class="nm">{{ r.name }}</td><td>{{ r.phone }}</td><td>{{ r.type }}</td><td>{{ r.created }}</td><td><span class="tag {{ r.status }}">{{ STATUS[r.status] }}</span></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="panel">{{ 'ഈ തിരച്ചിലിൽ അപേക്ഷകളൊന്നും ഇല്ല.' if q or chosen else 'ഇതുവരെ അപേക്ഷകളൊന്നും ലഭിച്ചിട്ടില്ല.' }}</p>{% endif %}
+{% endblock %}

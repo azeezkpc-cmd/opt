@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}അപേക്ഷ ലഭിച്ചു{% endblock %}
+{% block body %}
+<h1>അപേക്ഷ ലഭിച്ചു</h1>
+<div class="panel"><p>നിങ്ങളുടെ അപേക്ഷാ നമ്പർ</p><p class="ref">{{ ref }}</p>
+<p>ഈ നമ്പർ എഴുതി സൂക്ഷിക്കുക. സ്ഥിതി അറിയാൻ ഇതും നിങ്ങളുടെ മൊബൈൽ നമ്പറും വേണം.</p>
+<p><a class="btn" href="{{ url_for('status', ref=ref) }}">സ്ഥിതി നോക്കുക</a></p></div>
+{% endblock %}
